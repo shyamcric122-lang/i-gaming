@@ -1,4 +1,4 @@
-# robots.txt — https://igamingdeveloper.com
+# robots.txt — https://www.igamingdeveloper.com
 User-agent: *
 Allow: /
 
@@ -10,4 +10,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://igamingdeveloper.com/sitemap.xml
+Sitemap: https://www.igamingdeveloper.com/sitemap.xml
