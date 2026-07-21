@@ -18,7 +18,6 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function start(){
   document.body.classList.add('boot');
-  const live=document.getElementById('live');if(live)setTimeout(()=>live.classList.add('show'),1600);
 }
 
 /* lenis + progress + marquee skew */
@@ -111,17 +110,8 @@ const lf=document.getElementById('leadForm');
 if(lf)lf.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()||!f.email.value.trim()){f.reportValidity&&f.reportValidity();return;}
   const ok=document.getElementById('okMsg');if(ok)ok.classList.add('show');f.querySelector('button').textContent='Sent ✓';});
 
-/* live ticker */
-(function(){
-  const feed=document.getElementById('liveFeed'),live=document.getElementById('live');if(!feed)return;
-  const x=document.getElementById('liveX');if(x)x.addEventListener('click',()=>live.classList.remove('show'));
-  const names=['Lucas M.','Priya S.','Diego R.','Anna K.','Yuki T.','Omar A.','Sofia L.','Chen W.','Ravi P.','Mia H.'];
-  const flags=['🇧🇷','🇮🇳','🇪🇸','🇩🇪','🇯🇵','🇦🇪','🇮🇹','🇸🇬','🇿🇦','🇨🇦'];
-  const games=['Aviator · Crash','Lightning Roulette · Live','Sweet Bonanza · Slots','Blackjack VIP · Live','Mega Moolah · Jackpot','Texas Hold\'em · Poker','Plinko · Crash','Gonzo\'s Quest · Slots'];
-  const rnd=a=>a[Math.floor(Math.random()*a.length)];
-  const tw=e=>`<img class="emoji" alt="" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${[...e].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=='fe0f').join('-')}.svg">`;
-  setInterval(()=>{const amt=(Math.random()*9000+180).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-    feed.classList.add('swap');
-    setTimeout(()=>{feed.innerHTML=`<div style="display:flex;align-items:center;gap:11px"><span class="flag">${tw(rnd(flags))}</span><div class="info"><b>${rnd(names)}</b> won <span class="win">$${amt}</span><br><small>${rnd(games)}</small></div></div>`;feed.classList.remove('swap');},360);
-  },4200);
-})();
+/* live "wins" ticker removed 2026-07-22: it fabricated casino winnings (random names +
+   amounts) and presented them as real activity. On a B2B software-dev site that is
+   deceptive content — a Google spam-policy (misleading content) and FTC fake-review
+   risk that hurts the Trust leg of E-E-A-T — and serves no purpose for business buyers.
+   The hidden #live container is left in the markup but is never shown or populated. */
