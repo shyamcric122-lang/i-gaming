@@ -411,3 +411,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 36px;margin-top:30px;posi
   .reveal{opacity:1;transform:none}.hero h1 .line,.fade-up{opacity:1;transform:none}
   #pre{display:none}
 }
+
+
+/* === WhatsApp widget (added 2026-07) === */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:95;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45),0 3px 10px rgba(0,0,0,.35);animation:wa-pulse 2.6s ease-out infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.wa-float:hover{transform:scale(1.09)}
+.wa-float svg{width:34px;height:34px;fill:#fff}
+.wa-float-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ff3b30;color:#fff;font:700 11px/19px 'Manrope',system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@keyframes wa-pulse{0%{box-shadow:0 10px 30px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 10px 30px rgba(37,211,102,.45),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 10px 30px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,0)}}
+@media (max-width:600px){.wa-float{width:54px;height:54px;right:16px;bottom:16px}.wa-float svg{width:30px;height:30px}}
+.wa-inline{margin:36px 0;display:flex;justify-content:center}
+.wa-inline a{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#fff;font-family:'Manrope',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1;padding:15px 28px;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s}
+.wa-inline a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,211,102,.5)}
+.wa-inline svg{width:24px;height:24px;fill:#fff;flex:0 0 auto}
