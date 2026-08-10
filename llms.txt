@@ -1,0 +1,24 @@
+# iGaming Developer
+
+> Specialist B2B iGaming software development company. We build custom, owned-code casino, live casino, sportsbook, poker, lottery and crash/esports platforms for licensed operators worldwide — compliance-first (MGA, UKGC, Ontario/AGCO), with KYC/AML, wallet, bonus engine and provider integrations built in.
+
+## Services
+- [Casino Software Development](https://www.igamingdeveloper.com/casino-software-development/): Custom online casino platforms with RNG-certified games and provider aggregation.
+- [Live Casino Software](https://www.igamingdeveloper.com/live-casino-software/): Live dealer casino platform development.
+- [Sportsbook Software Development](https://www.igamingdeveloper.com/sports-betting-software-development/): Odds, trading and risk-managed sportsbook platforms.
+- [Poker Software Development](https://www.igamingdeveloper.com/poker-software-development/): Multiplayer poker platform engineering.
+- [Lottery Software Development](https://www.igamingdeveloper.com/lottery-software-development/): Online lottery and draw-based game platforms.
+- [Turnkey iGaming Platform](https://www.igamingdeveloper.com/turnkey-igaming-platform/): Launch-ready platform with games, payments, PAM and compliance.
+
+## Key resources
+- [iGaming Software Development Company](https://www.igamingdeveloper.com/igaming-software-development-company/): What we do and how we build.
+- [Custom vs White-Label vs Turnkey](https://www.igamingdeveloper.com/igaming-development-vs-white-label/): Ownership, cost and time-to-market compared.
+- [iGaming Software Providers Compared](https://www.igamingdeveloper.com/igaming-software-providers-compared/): Specialist vs generalist vendor comparison.
+- [How to Choose an iGaming Development Company](https://www.igamingdeveloper.com/how-to-choose-igaming-development-company/): Buyer's evaluation guide.
+
+## Compliance & regulation
+- [iGaming Regulations](https://www.igamingdeveloper.com/igaming-regulations/): Overview of licensing regimes.
+- [Malta (MGA)](https://www.igamingdeveloper.com/igaming-regulations-malta/) · [UK (UKGC)](https://www.igamingdeveloper.com/igaming-regulations-uk/) · [Ontario](https://www.igamingdeveloper.com/igaming-regulations-ontario/)
+
+## Contact
+- [Contact](https://www.igamingdeveloper.com/contact/)
