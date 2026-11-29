@@ -105,10 +105,21 @@ if(lever)lever.addEventListener('click',()=>document.querySelectorAll('.reel-tra
 /* FAQ single-open + lenis resize */
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.parentElement.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;});}));
 
-/* lead form */
+/* lead tracking (GA4 events) + lead form */
+function trk(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
+  if(/wa\.me|api\.whatsapp/.test(h))trk('whatsapp_click',{page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)});
+  else if(h.indexOf('tel:')===0)trk('phone_click',{page_path:location.pathname});
+  else if(h.indexOf('mailto:')===0)trk('email_click',{page_path:location.pathname});},true);
+const WA_NUM='918084300298';
 const lf=document.getElementById('leadForm');
 if(lf)lf.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()||!f.email.value.trim()){f.reportValidity&&f.reportValidity();return;}
-  const ok=document.getElementById('okMsg');if(ok)ok.classList.add('show');f.querySelector('button').textContent='Sent ✓';});
+  const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+  trk('generate_lead',{form_name:'contact_brief',product:v('product'),budget:v('budget'),page_path:location.pathname});
+  const msg='Hi iGaming Developer, I am '+v('name')+(v('company')?' from '+v('company'):'')+' ('+v('email')+'). Building: '+v('product')+'. Budget: '+v('budget')+'.';
+  const ok=document.getElementById('okMsg');
+  if(ok){ok.classList.add('show');if(!ok.querySelector('a.wa-handoff')){const a=document.createElement('a');a.className='wa-handoff';a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer';a.textContent=' Chat on WhatsApp now →';a.style.cssText='margin-left:6px;font-weight:600;text-decoration:underline';ok.appendChild(a);}}
+  f.querySelector('button').textContent='Sent ✓';});
 
 /* live "wins" ticker removed 2026-07-22: it fabricated casino winnings (random names +
    amounts) and presented them as real activity. On a B2B software-dev site that is
