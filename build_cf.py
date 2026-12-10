@@ -2,7 +2,7 @@
 import os, shutil
 SRC = os.path.dirname(os.path.abspath(__file__))
 DST = os.path.join(SRC, "dist")
-SKIP = {".git", "dist", "content-drafts", ".htaccess", "package-lock.json", "build_cf.py", "node_modules", ".wrangler"}
+SKIP = {".git", "dist", "content-drafts", ".htaccess", "package-lock.json", "build_cf.py", "node_modules", ".wrangler", "wrangler.jsonc", ".gitignore", ".assetsignore"}
 shutil.rmtree(DST, ignore_errors=True)
 os.makedirs(DST)
 for n in os.listdir(SRC):
