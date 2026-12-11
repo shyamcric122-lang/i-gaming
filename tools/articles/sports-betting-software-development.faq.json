@@ -1,0 +1,7 @@
+[
+{"q":"How long does it take to build a sportsbook?","a":"It depends on scope: sports and market depth, in-play and bet-builder, the trading model and the jurisdictions you target. Licensing and certification often set the critical path. We give a scoped timeline after reviewing your requirements."},
+{"q":"Should I build a sportsbook or use a white-label provider?","a":"White-label is fastest and cheapest to start but gives you little control of margin or product and costs rise with turnover. A custom build costs more upfront, you own the platform and its running cost stays flatter as volume grows. Many operators start white-label and migrate."},
+{"q":"Where do sportsbooks get their odds?","a":"Most buy odds and event data from specialist suppliers, such as Sportradar, Genius Sports or LSports, or use a managed trading service. A well-designed platform places the feed behind an adapter so suppliers can be added or replaced."},
+{"q":"What does a US sportsbook launch require?","a":"Sports betting is licensed state by state, so each state typically means its own approval, technical certification, geolocation of the player, and state-specific responsible-gambling and reporting rules. Confirm current rules with each state regulator."},
+{"q":"Can I run a sportsbook and a casino on one platform?","a":"Yes. With a shared account and wallet layer, players use one login and one balance across both products, and operators get one back office and one set of compliance controls."}
+]

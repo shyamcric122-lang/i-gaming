@@ -1,0 +1,70 @@
+<section style="padding-top:0"><div class="wrap"><div class="prose reveal">
+<h2>What a sportsbook is made of</h2>
+<p>A sportsbook looks like a betslip and a list of odds. Underneath it is eight systems that must agree with each other to the cent, in real time. If you are scoping a build, this is the checklist to hold every proposal against.</p>
+<ul>
+<li><strong>Player account management (PAM).</strong> Registration, verification, limits, sessions and the player record. Shared with a casino if you run both from one account.</li>
+<li><strong>Wallet and ledger.</strong> Every stake, win, refund and bonus as an immutable double-entry record. Sportsbooks generate far more small transactions than casinos, so ledger design shows up in performance and in audits.</li>
+<li><strong>Odds and market management.</strong> Ingesting prices and markets from feeds, applying your margin, and publishing them to the front end. Traders need overrides.</li>
+<li><strong>Bet engine.</strong> Accepts or rejects each bet against price, limits, stake and account status in milliseconds, and records exactly what was accepted.</li>
+<li><strong>Risk and liability management.</strong> Exposure by market and outcome, player profiling, stake limits and automatic suspension rules.</li>
+<li><strong>Settlement.</strong> Turning results into payouts reliably, including voids, dead heats, rule-4 style deductions, corrections and re-settlement after a result changes.</li>
+<li><strong>Cash-out, bet-builder and combos.</strong> The features players now expect, and the hardest to price correctly.</li>
+<li><strong>Back office, CRM and reporting.</strong> Trading desk, bonus tools, customer support views and regulator reports.</li>
+</ul>
+<p>Our <a href="/igaming-platform-development/">modular platform</a> shares the account, wallet and back-office layer with our <a href="/casino-software-development/">casino software</a>, which is how operators run both products from one login and one balance.</p>
+<h2>Odds feeds: the decision that shapes your margin</h2>
+<p>Almost every sportsbook buys its pricing and event data rather than producing it. The market has several established suppliers, including Sportradar, Genius Sports and LSports, plus full managed trading services from platform providers such as Kambi and Altenar. The choice has consequences that are easy to miss when you only compare monthly price:</p>
+<ul>
+<li><strong>Coverage.</strong> Which sports, leagues and markets are included, and how deep the lower leagues go.</li>
+<li><strong>Latency.</strong> In-play betting is only as good as the delay between the event and your price. Ask for measured latency, not marketing figures.</li>
+<li><strong>Trading model.</strong> You can take raw feeds and trade yourself, take supplier-managed odds, or combine both. Managed odds cut the staffing you need and also cut your control over margin.</li>
+<li><strong>Official data.</strong> Some leagues restrict live data rights. If you want specific competitions in-play, check who holds the licence for them.</li>
+<li><strong>Integrity monitoring.</strong> Suspicious-betting alerts are required or expected in many regulated markets.</li>
+</ul>
+<p>A sensible architecture keeps the feed behind an adapter layer so you can add or replace a supplier without rewriting the trading logic. Teams that wire one supplier&rsquo;s schema straight into the bet engine tend to regret it the first time they want a second source.</p>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose reveal">
+<h2>Build, buy or white-label a sportsbook</h2>
+<p>The same decision that applies to casinos (<a href="/igaming-development-vs-white-label/">covered in detail here</a>) applies to betting, with one difference: trading expertise. A sportsbook that takes liabilities needs people who can price and manage risk, either in-house or bought as a managed service.</p>
+</div><div class="tbl-wrap reveal" style="margin-top:22px"><table class="tbl"><thead><tr><th>Question</th><th>White-label sportsbook</th><th>Licensed platform</th><th>Custom build</th></tr></thead><tbody>
+<tr><td>Speed to first bet</td><td>Fastest</td><td>Fast</td><td>Slowest</td></tr>
+<tr><td>Who sets the margin?</td><td>The provider, mostly</td><td>You, within the product</td><td>You</td></tr>
+<tr><td>Product differentiation</td><td>Low</td><td>Medium</td><td>High</td></tr>
+<tr><td>Trading staff needed</td><td>Few; managed</td><td>Depends on the model</td><td>Yes, or a managed trading contract</td></tr>
+<tr><td>Cost as volume grows</td><td>Rises with turnover</td><td>Rises more slowly</td><td>Largely flat</td></tr>
+<tr><td>Best for</td><td>Testing a market</td><td>Fast, managed launch</td><td>Operators that want to own the asset</td></tr>
+</tbody></table></div>
+<div class="prose reveal" style="margin-top:22px">
+<h2>Architecture choices that matter on the busiest day</h2>
+<p>Betting traffic is spiky in a way casino traffic is not. A major final, a cup draw or a popular league match can multiply load within minutes, and every second of downtime costs bets you can never recover. Design for that day:</p>
+<ul>
+<li><strong>Event-driven core.</strong> Price updates, bet acceptance and settlement flow as events through a durable queue, so a slow component cannot block bet placement.</li>
+<li><strong>Separate the read and write paths.</strong> Players browse a cached view of markets; only bet placement hits the strongly consistent path.</li>
+<li><strong>Idempotent operations.</strong> A retry must never place a bet twice or pay a settlement twice. This is a ledger-design question first, not an infrastructure one.</li>
+<li><strong>Autoscaling with a pre-event warm-up.</strong> Scale ahead of scheduled events instead of reacting after queues build. See <a href="/igaming-infrastructure/">our infrastructure notes</a>.</li>
+<li><strong>Full audit trail.</strong> Every accepted price, stake and settlement decision recorded for dispute handling and regulators.</li>
+</ul>
+<h2>Compliance for betting platforms, including the US</h2>
+<p>Betting has its own compliance layer on top of the general <a href="/igaming-regulations/">iGaming rules</a>: integrity and match-fixing monitoring, restrictions on what you may offer (some markets ban betting on certain events or player props), and advertising controls. In the United States, sports betting is licensed state by state following the 2018 Supreme Court decision that removed the federal ban, so a US launch usually means a separate approval, technical certification (commonly against GLI-33 for event wagering systems) and geolocation for each state. Our <a href="/igaming-regulations/">regulations hub</a> and the <a href="/where-is-igaming-legal/">legal-by-country guide</a> explain how this fits together, and <a href="/igaming-kyc/">KYC and AML</a> covers the identity layer every betting licence requires.</p>
+<h2>What drives the cost of a sportsbook</h2>
+<p>We do not publish a single price because the range is driven by decisions, not by the logo on the invoice. These are the levers, roughly in order of impact:</p>
+<ol>
+<li><strong>Trading model.</strong> Managed odds reduce build scope; in-house trading tools add a lot of it.</li>
+<li><strong>Sports and market depth.</strong> A handful of sports with standard markets is much simpler than hundreds of sports and complex props.</li>
+<li><strong>In-play and bet-builder.</strong> Real-time pricing and correlated-leg pricing add engineering and risk work.</li>
+<li><strong>Jurisdictions.</strong> Each regulator adds certification, reporting and localisation work.</li>
+<li><strong>Integrations.</strong> Payment methods, KYC providers, feeds and CRM tools.</li>
+<li><strong>Channels.</strong> Responsive web, native apps, retail terminals.</li>
+</ol>
+<p>Send us your answers to these six and we will return a scope with ranges within one working day.</p>
+<h2>Why sportsbook projects fail</h2>
+<p>The failure modes are consistent, and most are visible early if you know where to look:</p>
+<ul>
+<li><strong>Trading treated as an afterthought.</strong> Software that prices well is not the same as a team that manages risk. Decide who trades before you decide what to build.</li>
+<li><strong>Settlement bugs.</strong> A wrong payout is cheaper to prevent than to reverse. Test dead heats, voids, partial results and corrections explicitly.</li>
+<li><strong>Single-feed dependency.</strong> One supplier outage or contract change shouldn&rsquo;t take down your book.</li>
+<li><strong>No load testing at event scale.</strong> Tests at average traffic prove nothing about the final.</li>
+<li><strong>Compliance discovered late.</strong> Geolocation, integrity monitoring and reporting touch the core and are expensive to retrofit.</li>
+</ul>
+<p>If you are comparing vendors, use our <a href="/best-igaming-software-development-companies/">buyer&rsquo;s framework</a> and <a href="/how-to-choose-igaming-development-company/">selection guide</a> to put these questions to each of them, including us. When you are ready to scope your own build, <a href="/contact/">start the conversation</a> or <a href="https://wa.me/918084300298?text=Hi%20iGaming%20Developer%2C%20I%27d%20like%20to%20scope%20a%20sportsbook%20build." target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+</div></div></section>

@@ -116,10 +116,12 @@ const lf=document.getElementById('leadForm');
 if(lf)lf.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()||!f.email.value.trim()){f.reportValidity&&f.reportValidity();return;}
   const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
   trk('generate_lead',{form_name:'contact_brief',product:v('product'),budget:v('budget'),page_path:location.pathname});
-  const msg='Hi iGaming Developer, I am '+v('name')+(v('company')?' from '+v('company'):'')+' ('+v('email')+'). Building: '+v('product')+'. Budget: '+v('budget')+'.';
-  const ok=document.getElementById('okMsg');
-  if(ok){ok.classList.add('show');if(!ok.querySelector('a.wa-handoff')){const a=document.createElement('a');a.className='wa-handoff';a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer';a.textContent=' Chat on WhatsApp now →';a.style.cssText='margin-left:6px;font-weight:600;text-decoration:underline';ok.appendChild(a);}}
-  f.querySelector('button').textContent='Sent ✓';});
+  const msg='Hi iGaming Developer, I am '+v('name')+(v('company')?' from '+v('company'):'')+' ('+v('email')+'). Building: '+v('product')+'. Budget: '+v('budget')+(v('message')?'. '+v('message'):'.');
+  const ok=document.getElementById('okMsg'),btn=f.querySelector('button'),old=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+  const wa=()=>{if(!ok)return;ok.classList.add('show');ok.textContent='Almost there — tap to send your brief on WhatsApp (fastest reply): ';const a=document.createElement('a');a.className='wa-handoff';a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open WhatsApp →';a.style.cssText='font-weight:600;text-decoration:underline';ok.appendChild(a);btn.textContent=old;btn.disabled=false;};
+  fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),company:v('company'),product:v('product'),budget:v('budget'),message:v('message'),website:(f.elements.website&&f.elements.website.value)||'',page:location.pathname})})
+   .then(r=>r.json().catch(()=>({ok:false})).then(d=>{if(r.ok&&d.ok){if(ok){ok.classList.add('show');ok.textContent='Thank you — your brief is in. We reply within one working day. ';const a=document.createElement('a');a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Prefer WhatsApp? Chat now →';a.style.cssText='font-weight:600;text-decoration:underline';ok.appendChild(a);}btn.textContent='Sent ✓';}else wa();}))
+   .catch(wa);});
 
 /* live "wins" ticker removed 2026-07-22: it fabricated casino winnings (random names +
    amounts) and presented them as real activity. On a B2B software-dev site that is
